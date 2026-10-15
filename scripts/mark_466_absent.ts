@@ -5,7 +5,7 @@ import * as dotenv from 'dotenv';
 dotenv.config();
 
 async function markPaper466Absent() {
-  const url = process.env.TURSO_DATABASE_URL;
+  const url = process.env.TURSO_DATABASE_URL || "";
   const authToken = process.env.TURSO_AUTH_TOKEN;
   const libsql = createClient({ url, authToken });
   const adapter = new PrismaLibSQL(libsql);
