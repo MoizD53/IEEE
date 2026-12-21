@@ -6,8 +6,23 @@ import { validateEnv } from "./env.server";
 // Validate strict backend secrets instantly
 validateEnv();
 
+function resolveDatabaseUrl() {
+  const tursoUrl = process.env.TURSO_DATABASE_URL;
+  const databaseUrl = process.env.DATABASE_URL;
+
+  if (tursoUrl && (tursoUrl.startsWith("libsql://") || tursoUrl.startsWith("https://"))) {
+    return tursoUrl;
+  }
+
+  if (databaseUrl && (databaseUrl.startsWith("libsql://") || databaseUrl.startsWith("https://"))) {
+    return databaseUrl;
+  }
+
+  return databaseUrl || tursoUrl || "file:./dev.db";
+}
+
 function createPrismaClient() {
-  const url = process.env.DATABASE_URL || process.env.TURSO_DATABASE_URL || "file:./dev.db";
+  const url = resolveDatabaseUrl();
 
   // If using Turso cloud database (libsql:// or https://)
   if (url.startsWith("libsql://") || url.startsWith("https://")) {

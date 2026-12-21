@@ -45,9 +45,18 @@ export function getServerEnv() {
     }
   }
 
+  const tursoUrl = process.env.TURSO_DATABASE_URL;
+  const dbUrl = process.env.DATABASE_URL;
+  const resolvedDatabaseUrl =
+    tursoUrl && (tursoUrl.startsWith("libsql://") || tursoUrl.startsWith("https://"))
+      ? tursoUrl
+      : dbUrl && (dbUrl.startsWith("libsql://") || dbUrl.startsWith("https://"))
+        ? dbUrl
+        : dbUrl ?? tursoUrl ?? "file:./dev.db";
+
   return {
     authSecret: process.env.AUTH_SECRET ?? "",
-    databaseUrl: process.env.DATABASE_URL ?? process.env.TURSO_DATABASE_URL ?? "file:./dev.db",
+    databaseUrl: resolvedDatabaseUrl,
     tursoAuthToken: process.env.TURSO_AUTH_TOKEN,
     nodeEnv: process.env.NODE_ENV,
   };
