@@ -1,6 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/db";
+import { activePaperRelationWhere } from "@/lib/conference";
 import { revalidatePath } from "next/cache";
 import bcrypt from "bcryptjs";
 import { withAdminAuth } from "@/lib/safe-action";
@@ -33,7 +34,12 @@ export const getChairs = withAdminAuth(async (user) => {
       institution: true,
       status: true,
       createdAt: true,
-      _count: { select: { assignments: true, evaluations: true } },
+      _count: {
+        select: {
+          assignments: { where: activePaperRelationWhere() },
+          evaluations: { where: activePaperRelationWhere() },
+        },
+      },
       // passwordHash intentionally omitted
     }
   });

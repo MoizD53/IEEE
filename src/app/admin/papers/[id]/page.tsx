@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { activePaperWhere } from "@/lib/conference";
 import { notFound } from "next/navigation";
 import AssignChairForm from "@/components/admin/AssignChairForm";
 import AssignmentList from "@/components/admin/AssignmentList";
@@ -7,8 +8,8 @@ import { ArrowLeft } from "lucide-react";
 
 export default async function PaperDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const paper = await prisma.paper.findUnique({
-    where: { id },
+  const paper = await prisma.paper.findFirst({
+    where: { id, ...activePaperWhere() },
     include: {
       assignments: {
         include: { chair: true }

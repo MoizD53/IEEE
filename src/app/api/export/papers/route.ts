@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { activePaperWhere } from "@/lib/conference";
 import { auth } from "@/lib/auth";
 import { NextResponse } from "next/server";
 
@@ -6,7 +7,9 @@ export async function GET() {
   const session = await auth();
   if (session?.user?.role !== "ADMIN") return new NextResponse("Unauthorized", { status: 401 });
 
-  const papers = await prisma.paper.findMany();
+  const papers = await prisma.paper.findMany({
+    where: activePaperWhere(),
+  });
   
   const headers = ["ID", "Paper ID", "Title", "Authors", "Track", "Session", "Status"];
   const rows = papers.map(p => [

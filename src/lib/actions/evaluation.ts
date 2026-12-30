@@ -1,6 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/db";
+import { activePaperRelationWhere, activePaperWhere } from "@/lib/conference";
 import { revalidatePath } from "next/cache";
 import { withChairAuth, withAdminAuth } from "@/lib/safe-action";
 import { z } from "zod";
@@ -46,6 +47,15 @@ export const submitEvaluation = withChairAuth(async (user, formData: FormData) =
       feedbackRating,
       feedbackText
     } = parsed.data;
+
+    // Verify paper belongs to active conference
+    const targetPaper = await prisma.paper.findFirst({
+      where: { id: paperId, ...activePaperWhere() },
+      select: { id: true }
+    });
+    if (!targetPaper) {
+      return { success: false, error: "Paper not found in the active conference." };
+    }
 
     // Verify ownership via assignment. Use user.id from session!
     const assignment = await prisma.paperAssignment.findUnique({
@@ -157,6 +167,14 @@ export const reopenEvaluation = withAdminAuth(async (user, evaluationId: string)
     // Validate evaluationId
     if (!evaluationId || typeof evaluationId !== "string") {
       return { success: false, error: "Invalid evaluation ID" };
+    }
+
+    const targetEval = await prisma.evaluation.findFirst({
+      where: { id: evaluationId, ...activePaperRelationWhere() },
+      select: { id: true }
+    });
+    if (!targetEval) {
+      return { success: false, error: "Evaluation not found in the active conference." };
     }
 
     const evaluation = await prisma.evaluation.update({

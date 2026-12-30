@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { activeFeedbackWhere } from "@/lib/conference";
 import { auth } from "@/lib/auth";
 import FeedbackList from "@/components/admin/FeedbackList";
 import { MessageSquareText, Star, ThumbsUp, Award, MessageSquareHeart } from "lucide-react";
@@ -9,6 +10,7 @@ export default async function AdminFeedbackPage() {
   const confFeedbacks = await prisma.conferenceFeedback.findMany({
     where: {
       status: "SUBMITTED",
+      ...activeFeedbackWhere(),
     },
     include: {
       chair: {

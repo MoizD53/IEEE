@@ -1,10 +1,11 @@
 import { prisma } from "@/lib/db";
+import { activePaperRelationWhere } from "@/lib/conference";
 import { ScoreDistributionChart, RecommendationPieChart } from "@/components/admin/AnalyticsCharts";
 import { BarChart3 } from "lucide-react";
 
 export default async function AnalyticsPage() {
   const evaluations = await prisma.evaluation.findMany({
-    where: { status: "SUBMITTED" }
+    where: { status: "SUBMITTED", ...activePaperRelationWhere() }
   });
 
   const total = evaluations.length;
@@ -42,7 +43,7 @@ export default async function AnalyticsPage() {
   ];
 
   const recommendedEvaluations = await prisma.evaluation.findMany({
-    where: { status: "SUBMITTED", recommended: true },
+    where: { status: "SUBMITTED", recommended: true, ...activePaperRelationWhere() },
     include: { paper: true, chair: { select: { name: true } } },
     orderBy: { totalScore: 'desc' }
   });

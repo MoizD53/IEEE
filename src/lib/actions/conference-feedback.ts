@@ -1,6 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/db";
+import { ACTIVE_CONFERENCE_ID, activeFeedbackWhere } from "@/lib/conference";
 import { revalidatePath } from "next/cache";
 import { withChairAuth, withAuth } from "@/lib/safe-action";
 import { z } from "zod";
@@ -52,6 +53,7 @@ export const submitConferenceFeedback = withChairAuth(async (user, formData: For
 
     const feedback = await prisma.conferenceFeedback.create({
       data: {
+        conferenceId: ACTIVE_CONFERENCE_ID,
         chairId: user.id,
         sessionTrack,
         sessionName,
@@ -98,7 +100,7 @@ export const checkFeedbackStatus = withAuth(async (user) => {
   if (user.role === "ADMIN") return { success: true, hasGivenFeedback: true };
   try {
     const feedbackCount = await prisma.conferenceFeedback.count({
-      where: { chairId: user.id }
+      where: { chairId: user.id, ...activeFeedbackWhere() }
     });
     return { success: true, hasGivenFeedback: feedbackCount > 0 };
   } catch (err) {

@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { activeFeedbackWhere } from "@/lib/conference";
 import { auth } from "@/lib/auth";
 import { NextResponse } from "next/server";
 
@@ -7,6 +8,7 @@ export async function GET() {
   if (session?.user?.role !== "ADMIN") return new NextResponse("Unauthorized", { status: 401 });
 
   const feedbacks = await prisma.conferenceFeedback.findMany({
+    where: activeFeedbackWhere(),
     include: {
       chair: true,
     },

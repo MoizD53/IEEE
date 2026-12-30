@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { activePaperRelationWhere } from "@/lib/conference";
 import { Trophy } from "lucide-react";
 import MarksSearchClient from "@/components/admin/MarksSearchClient";
 
@@ -6,6 +7,7 @@ export const dynamic = "force-dynamic";
 
 export default async function MarksPage() {
   const evaluations = await prisma.evaluation.findMany({
+    where: activePaperRelationWhere(),
     include: {
       paper: true,
       chair: true,

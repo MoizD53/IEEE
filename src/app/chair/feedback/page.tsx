@@ -1,6 +1,7 @@
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
+import { activeFeedbackWhere } from "@/lib/conference";
 import ConferenceFeedbackForm from "@/components/chair/ConferenceFeedbackForm";
 import { MessageSquareHeart, CheckCircle2, Quote, Sparkles } from "lucide-react";
 
@@ -11,7 +12,7 @@ export default async function ChairConferenceFeedbackPage() {
   }
 
   const pastFeedbacks = await prisma.conferenceFeedback.findMany({
-    where: { chairId: session.user.id },
+    where: { chairId: session.user.id, ...activeFeedbackWhere() },
     orderBy: { submittedAt: "desc" },
   });
 

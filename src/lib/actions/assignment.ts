@@ -1,6 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/db";
+import { activePaperWhere } from "@/lib/conference";
 import { revalidatePath } from "next/cache";
 import { withAdminAuth } from "@/lib/safe-action";
 import { z } from "zod";
@@ -15,6 +16,15 @@ export const assignPaper = withAdminAuth(async (user, paperId: string, chairId: 
     const parsed = assignSchema.safeParse({ paperId, chairId });
     if (!parsed.success) {
       return { success: false, error: parsed.error.errors.map(e => e.message).join(", ") };
+    }
+
+    // Verify the paper belongs to the active conference
+    const targetPaper = await prisma.paper.findFirst({
+      where: { id: parsed.data.paperId, ...activePaperWhere() },
+      select: { id: true }
+    });
+    if (!targetPaper) {
+      return { success: false, error: "Target paper not found in the active conference." };
     }
 
     // Verify the chair exists and is a SESSION_CHAIR (prevent role escalation via assignment)
@@ -88,6 +98,14 @@ export const removeAssignment = withAdminAuth(async (user, paperId: string, chai
     const parsed = assignSchema.safeParse({ paperId, chairId });
     if (!parsed.success) {
       return { success: false, error: parsed.error.errors.map(e => e.message).join(", ") };
+    }
+
+    const targetPaper = await prisma.paper.findFirst({
+      where: { id: parsed.data.paperId, ...activePaperWhere() },
+      select: { id: true }
+    });
+    if (!targetPaper) {
+      return { success: false, error: "Target paper not found in the active conference." };
     }
 
     await prisma.paperAssignment.delete({

@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { activePaperWhere } from "@/lib/conference";
 import { auth } from "@/lib/auth";
 import { NextResponse } from "next/server";
 
@@ -7,7 +8,7 @@ export async function GET() {
   if (session?.user?.role !== "ADMIN") return new NextResponse("Unauthorized", { status: 401 });
 
   const papers = await prisma.paper.findMany({
-    where: { status: "ABSENT" },
+    where: { status: "ABSENT", ...activePaperWhere() },
     include: {
       assignments: {
         include: { chair: true },

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Printer, ArrowLeft } from "lucide-react";
 import Image from "next/image";
 
-import sessions from "../../../../../scripts/cicon_sessions_data.json";
+const sessions: Array<Record<string, any>> = [];
 
 export default async function ChairPassesPage() {
 
@@ -16,7 +16,7 @@ export default async function ChairPassesPage() {
             <ArrowLeft size={16} /> Back to Chairs
           </Link>
           <h1 className="text-2xl font-bold text-gray-900">Session Chair ID Passes</h1>
-          <p className="mt-1 text-sm text-gray-500">Official printable credentials for all 22 session chairs.</p>
+          <p className="mt-1 text-sm text-gray-500">Printable session chair passes for the active conference.</p>
         </div>
         <button 
           className="flex items-center gap-2 bg-[#002855] hover:bg-[#001f44] text-white px-4 py-2 rounded-lg font-medium shadow-sm transition-colors"
@@ -40,7 +40,14 @@ export default async function ChairPassesPage() {
 
       {/* Printable Area - Grid of ID passes */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 print:block print:w-full">
-        {sessions.map((session: any, i: number) => (
+        {sessions.length === 0 ? (
+          <div className="xl:col-span-2 bg-white rounded-2xl border-2 border-dashed border-slate-200 p-12 text-center">
+            <h2 className="text-lg font-bold text-slate-800">No active conference passes available</h2>
+            <p className="text-sm text-slate-500 mt-1">
+              Previous conference passes have been archived. Passes will appear here once the new conference schedule is imported.
+            </p>
+          </div>
+        ) : sessions.map((session: any, i: number) => (
           <div 
             key={session.sessionId} 
             className="print:break-inside-avoid print:mb-8 print:w-full max-w-[100%] mx-auto bg-white rounded-2xl overflow-hidden border-2 border-[#002855] shadow-xl relative"

@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { activePaperRelationWhere } from "@/lib/conference";
 import { auth } from "@/lib/auth";
 import { NextResponse } from "next/server";
 
@@ -10,10 +11,10 @@ export async function GET() {
     where: { role: "SESSION_CHAIR" },
     include: {
       assignments: {
-        where: { status: "ACTIVE" },
+        where: { status: "ACTIVE", ...activePaperRelationWhere() },
       },
       evaluations: {
-        where: { status: "SUBMITTED" },
+        where: { status: "SUBMITTED", ...activePaperRelationWhere() },
       },
     },
     orderBy: { name: "asc" },

@@ -27,20 +27,23 @@ model User {
 }
 
 model Paper {
-  id          String            @id @default(cuid())
-  paperId     String            @unique
-  title       String
-  authors     String
-  abstract    String
-  keywords    String
-  track       String
-  session     String
-  pdfUrl      String?
-  status      String            @default("UNASSIGNED") // "UNASSIGNED", "ASSIGNED", "IN_REVIEW", "EVALUATED", "RECOMMENDED", "FINALIZED"
-  createdAt   DateTime          @default(now())
-  updatedAt   DateTime          @updatedAt
-  assignments PaperAssignment[]
-  evaluations Evaluation[]
+  id           String            @id @default(cuid())
+  conferenceId String            @default("cicon-2026")
+  paperId      String            @unique
+  title        String
+  authors      String
+  abstract     String
+  keywords     String
+  track        String
+  session      String
+  pdfUrl       String?
+  status       String            @default("UNASSIGNED") // "UNASSIGNED", "ASSIGNED", "IN_REVIEW", "EVALUATED", "RECOMMENDED", "FINALIZED"
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  assignments  PaperAssignment[]
+  evaluations  Evaluation[]
+
+  @@index([conferenceId])
 }
 
 model PaperAssignment {
@@ -82,6 +85,7 @@ model Evaluation {
 
 model ConferenceFeedback {
   id                         String   @id @default(cuid())
+  conferenceId               String   @default("cicon-2026")
   chairId                    String
   sessionTrack               String?
   sessionName                String?
@@ -100,6 +104,8 @@ model ConferenceFeedback {
   createdAt                  DateTime @default(now())
   updatedAt                  DateTime @updatedAt
   chair                      User     @relation(fields: [chairId], references: [id])
+
+  @@index([conferenceId])
 }
 
 model EvaluationCriterion {

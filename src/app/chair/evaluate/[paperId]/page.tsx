@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { activePaperWhere } from "@/lib/conference";
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import EvaluationForm from "@/components/chair/EvaluationForm";
@@ -11,8 +12,8 @@ export default async function EvaluatePaperPage({ params }: { params: Promise<{ 
   const session = await auth();
   if (!session) redirect("/login");
 
-  const paper = await prisma.paper.findUnique({
-    where: { id: paperId },
+  const paper = await prisma.paper.findFirst({
+    where: { id: paperId, ...activePaperWhere() },
     include: {
       assignments: {
         where: { chairId: session.user.id, status: "ACTIVE" }
@@ -35,6 +36,7 @@ export default async function EvaluatePaperPage({ params }: { params: Promise<{ 
       chairId: session.user.id, 
       status: "ACTIVE",
       paper: {
+        ...activePaperWhere(),
         evaluations: {
           none: {
             chairId: session.user.id,

@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { activePaperRelationWhere, activePaperWhere } from "@/lib/conference";
 import { auth } from "@/lib/auth";
 import Link from "next/link";
 import { FileText, Users, CheckCircle, Clock, Star, TrendingUp, Sparkles, User, FileOutput } from "lucide-react";
@@ -9,7 +10,7 @@ async function ChairProgressBars() {
     where: { role: "SESSION_CHAIR" },
     include: {
       assignments: {
-        where: { status: "ACTIVE" },
+        where: { status: "ACTIVE", ...activePaperRelationWhere() },
         include: { paper: true }
       }
     }
@@ -81,19 +82,19 @@ export default async function AdminDashboardPage() {
     recommendedPapers,
     absentPapersCount,
   ] = await Promise.all([
-    prisma.paper.count(),
+    prisma.paper.count({ where: activePaperWhere() }),
     prisma.user.count({ where: { role: "SESSION_CHAIR" } }),
-    prisma.evaluation.count(),
-    prisma.evaluation.count({ where: { status: "SUBMITTED" } }),
-    prisma.evaluation.count({ where: { status: "SUBMITTED", recommended: true } }),
-    prisma.paper.count({ where: { status: "ABSENT" } }),
+    prisma.evaluation.count({ where: activePaperRelationWhere() }),
+    prisma.evaluation.count({ where: { status: "SUBMITTED", ...activePaperRelationWhere() } }),
+    prisma.evaluation.count({ where: { status: "SUBMITTED", recommended: true, ...activePaperRelationWhere() } }),
+    prisma.paper.count({ where: { status: "ABSENT", ...activePaperWhere() } }),
   ]);
 
   const pendingEvaluations = totalEvaluations - completedEvaluations;
 
   // Calculate average score
   const allSubmissions = await prisma.evaluation.findMany({
-    where: { status: "SUBMITTED" },
+    where: { status: "SUBMITTED", ...activePaperRelationWhere() },
     select: { totalScore: true }
   });
   

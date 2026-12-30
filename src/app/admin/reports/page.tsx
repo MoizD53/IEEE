@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { activeFeedbackWhere, activePaperRelationWhere, activePaperWhere } from "@/lib/conference";
 import { auth } from "@/lib/auth";
 import { 
   Download, 
@@ -25,12 +26,12 @@ export default async function ReportsPage() {
     confCount,
     absentCount
   ] = await Promise.all([
-    prisma.paper.count(),
-    prisma.evaluation.count({ where: { status: "SUBMITTED" } }),
-    prisma.evaluation.count({ where: { status: "SUBMITTED", recommended: true } }),
+    prisma.paper.count({ where: activePaperWhere() }),
+    prisma.evaluation.count({ where: { status: "SUBMITTED", ...activePaperRelationWhere() } }),
+    prisma.evaluation.count({ where: { status: "SUBMITTED", recommended: true, ...activePaperRelationWhere() } }),
     prisma.user.count({ where: { role: "SESSION_CHAIR" } }),
-    prisma.conferenceFeedback.count({ where: { status: "SUBMITTED" } }),
-    prisma.paper.count({ where: { status: "ABSENT" } }),
+    prisma.conferenceFeedback.count({ where: { status: "SUBMITTED", ...activeFeedbackWhere() } }),
+    prisma.paper.count({ where: { status: "ABSENT", ...activePaperWhere() } }),
   ]);
 
   const reportCards = [

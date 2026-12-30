@@ -1,6 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/db";
+import { ACTIVE_CONFERENCE_ID, activePaperWhere } from "@/lib/conference";
 import { revalidatePath } from "next/cache";
 import { withAdminAuth } from "@/lib/safe-action";
 import { z } from "zod";
@@ -13,6 +14,7 @@ const createPaperSchema = z.object({
 
 export const getPapers = withAdminAuth(async (user) => {
   return await prisma.paper.findMany({
+    where: activePaperWhere(),
     orderBy: { createdAt: "desc" },
     include: {
       _count: {
@@ -49,6 +51,7 @@ export const createPaper = withAdminAuth(async (user, formData: FormData) => {
     const newPaper = await prisma.paper.create({
       data: {
         ...data,
+        conferenceId: ACTIVE_CONFERENCE_ID,
         abstract: "",
         keywords: "",
         track: "",

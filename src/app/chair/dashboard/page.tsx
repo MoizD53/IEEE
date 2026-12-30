@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { activePaperRelationWhere } from "@/lib/conference";
 import { auth } from "@/lib/auth";
 import Link from "next/link";
 import { FileText, CheckCircle, Clock, Star, Activity, TrendingUp } from "lucide-react";
@@ -12,7 +13,7 @@ export default async function ChairDashboardPage() {
   const userId = session!.user.id;
 
   const assignments = await prisma.paperAssignment.findMany({
-    where: { chairId: userId, status: "ACTIVE" },
+    where: { chairId: userId, status: "ACTIVE", ...activePaperRelationWhere() },
     include: {
       paper: {
         include: {
