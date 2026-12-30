@@ -97,7 +97,7 @@ export default function ConferenceNavbar({
             href="https://duokarma.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden md:flex items-center gap-3 px-4 py-1.5 rounded-full bg-slate-50/90 border border-slate-200/80 shadow-[0_1px_4px_rgba(15,23,42,0.04)] shrink-0 select-none hover:bg-slate-100 hover:border-slate-300 transition-colors cursor-pointer"
+            className="hidden md:flex items-center gap-3 px-4 py-1.5 rounded-full bg-gradient-to-br from-[#14171D] via-[#101217] to-[#0B0D11] border border-[#D4B06A]/55 shadow-[0_6px_20px_rgba(15,23,42,0.25),0_0_14px_rgba(212,176,106,0.16)] ring-1 ring-[#D4B06A]/20 shrink-0 select-none hover:border-[#E8C988]/85 hover:shadow-[0_8px_24px_rgba(15,23,42,0.32),0_0_20px_rgba(212,176,106,0.3)] hover:-translate-y-[1px] transition-all duration-200 cursor-pointer"
           >
             <Image
               src="/logo-duokarma.png"
@@ -106,9 +106,9 @@ export default function ConferenceNavbar({
               height={36}
               priority
               unoptimized
-              className="w-[32px] h-[32px] sm:w-[36px] sm:h-[36px] rounded-[9px] object-contain shrink-0 shadow-xs"
+              className="w-[32px] h-[32px] sm:w-[36px] sm:h-[36px] rounded-[9px] object-contain shrink-0 ring-1 ring-[#D4B06A]/35"
             />
-            <span className="font-[family-name:var(--font-brand)] text-[18px] sm:text-[20px] font-bold tracking-[0.06em] text-slate-900 leading-none pr-1">
+            <span className="font-[family-name:var(--font-brand)] text-[18px] sm:text-[20px] font-bold tracking-[0.08em] bg-gradient-to-r from-[#F5DFAA] via-[#DFB96E] to-[#C89B49] bg-clip-text text-transparent leading-none pr-1.5 drop-shadow-[0_1px_1px_rgba(0,0,0,0.45)]">
               DuoKarma
             </span>
           </a>
