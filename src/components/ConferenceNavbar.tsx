@@ -41,7 +41,7 @@ export default function ConferenceNavbar({
   if (variant === "floating") {
     return (
       <header className="w-full max-w-[1320px] mx-auto px-4 pt-4 md:pt-6 z-30 animate-in fade-in duration-300">
-        <nav className="min-h-[76px] bg-white/70 backdrop-blur-xl rounded-[24px] px-5 sm:px-7 md:px-8 py-3.5 shadow-[0_8px_32px_rgba(15,23,42,0.08),inset_0_1px_1px_rgba(255,255,255,1)] border border-white/60 flex items-center justify-between gap-4 transition-all ring-1 ring-slate-900/5">
+        <nav className="min-h-[76px] bg-white rounded-[24px] px-5 sm:px-7 md:px-8 py-3.5 shadow-[0_8px_32px_rgba(15,23,42,0.08)] border border-slate-200/80 flex items-center justify-between gap-4 transition-all ring-1 ring-slate-900/5">
           {/* Institutional Logos Area: [GSCON] | [IEEE Gujarat] | [SVNIT] */}
           <div className="flex items-center gap-3 sm:gap-4 md:gap-6 min-w-0">
             {/* 1. GSCON */}

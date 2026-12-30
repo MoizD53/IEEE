@@ -30,7 +30,7 @@ export default function LoginPage() {
       {/* Hidden on mobile, takes 58% width on large screens */}
       <div className="hidden md:block md:w-1/2 lg:w-[58%] relative overflow-hidden bg-slate-50">
         <div
-          className="absolute inset-0 bg-contain bg-right bg-no-repeat md:bg-[length:100%_auto] lg:bg-[position:right_center]"
+          className="absolute inset-0 bg-cover bg-right bg-no-repeat"
           style={{ backgroundImage: "url('/svnit-bg-right.jpg')" }}
         />
         {/* Soft airy wash to match the slate-50 panel aesthetic */}
