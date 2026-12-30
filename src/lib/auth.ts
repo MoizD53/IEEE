@@ -1,8 +1,36 @@
 import NextAuth from "next-auth";
+import { after } from "next/server";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { prisma } from "./db";
 import { rateLimit, resetRateLimit } from "./rate-limit";
+
+// Valid cost-12 bcrypt hash for constant-time comparison when a username does not exist
+const DUMMY_PASSWORD_HASH = "$2b$12$Rwr4J9TwcfvdwMY.Cj.cYOR1dZL8F0JNxWXZcomR4ojFP1iNK6HPy";
+
+async function writeLoginAuditLog(data: { userId: string; action: string; metadata: string }) {
+  try {
+    await prisma.auditLog.create({
+      data: {
+        userId: data.userId,
+        action: data.action,
+        entityType: "USER",
+        entityId: data.userId,
+        metadata: data.metadata,
+      },
+    });
+  } catch (err) {
+    console.error("[AUDIT_LOG_ERROR]", data.action, data.userId, err);
+  }
+}
+
+async function scheduleLoginAuditLog(data: { userId: string; action: string; metadata: string }) {
+  try {
+    after(() => writeLoginAuditLog(data));
+  } catch {
+    await writeLoginAuditLog(data);
+  }
+}
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   secret: process.env.AUTH_SECRET,
@@ -39,40 +67,27 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           }
         });
 
-        const dummyHash = "$2b$12$invalidhashfortimingprotectionxxxxxxxxxxxxxxxxxxxxxxxx";
-        const hashToCompare = user?.passwordHash ?? dummyHash;
+        const hashToCompare = user?.passwordHash ?? DUMMY_PASSWORD_HASH;
         const passwordMatch = await bcrypt.compare(credentials.password as string, hashToCompare);
 
         if (!user || !passwordMatch || user.status !== "ACTIVE") {
           if (user) {
-            try {
-              await prisma.auditLog.create({
-                data: {
-                  userId: user.id,
-                  action: "LOGIN_FAILURE",
-                  entityType: "USER",
-                  entityId: user.id,
-                  metadata: `Failed login attempt for: ${username}`
-                }
-              });
-            } catch { /* non-critical */ }
+            await scheduleLoginAuditLog({
+              userId: user.id,
+              action: "LOGIN_FAILURE",
+              metadata: `Failed login attempt for: ${username}`,
+            });
           }
           return null;
         }
 
-        // Successful login — reset rate limit and audit
+        // Successful login — reset rate limit and schedule reliable audit log
         resetRateLimit(`login_${username}`);
-        try {
-          await prisma.auditLog.create({
-            data: {
-              userId: user.id,
-              action: "LOGIN_SUCCESS",
-              entityType: "USER",
-              entityId: user.id,
-              metadata: `Successful login: ${username}`
-            }
-          });
-        } catch { /* non-critical */ }
+        await scheduleLoginAuditLog({
+          userId: user.id,
+          action: "LOGIN_SUCCESS",
+          metadata: `Successful login: ${username}`,
+        });
 
         return {
           id: user.id,

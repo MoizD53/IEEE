@@ -1,21 +1,22 @@
 import { prisma } from "@/lib/db";
 import { activeChairWhere, activePaperRelationWhere, activePaperWhere } from "@/lib/conference";
-import { auth } from "@/lib/auth";
 import Link from "next/link";
-import { FileText, Users, CheckCircle, Clock, Star, TrendingUp, Sparkles, User, FileOutput } from "lucide-react";
+import { FileText, Users, CheckCircle, Star, TrendingUp, Sparkles } from "lucide-react";
 import ChairProgressClient from "@/components/admin/ChairProgressClient";
+import AutoRefresh from "@/components/AutoRefresh";
 
-async function ChairProgressBars() {
-  const chairs = await prisma.user.findMany({
-    where: activeChairWhere(),
-    include: {
-      assignments: {
-        where: { status: "ACTIVE", ...activePaperRelationWhere() },
-        include: { paper: true }
-      }
-    }
-  });
+type ChairProgressRow = {
+  name: string;
+  assignments: {
+    paper: {
+      paperId: string;
+      status: string;
+      session: string;
+    };
+  }[];
+};
 
+function ChairProgressBars({ chairs }: { chairs: ChairProgressRow[] }) {
   const chairStats = chairs
     .map(chair => {
       const total = chair.assignments.length;
@@ -77,33 +78,46 @@ export default async function AdminDashboardPage() {
   const [
     totalPapers,
     totalChairs,
-    totalEvaluations,
     completedEvaluations,
     recommendedPapers,
     absentPapersCount,
+    avgAgg,
+    chairs,
   ] = await Promise.all([
     prisma.paper.count({ where: activePaperWhere() }),
     prisma.user.count({ where: activeChairWhere() }),
-    prisma.evaluation.count({ where: activePaperRelationWhere() }),
     prisma.evaluation.count({ where: { status: "SUBMITTED", ...activePaperRelationWhere() } }),
     prisma.evaluation.count({ where: { status: "SUBMITTED", recommended: true, ...activePaperRelationWhere() } }),
     prisma.paper.count({ where: { status: "ABSENT", ...activePaperWhere() } }),
+    prisma.evaluation.aggregate({
+      where: { status: "SUBMITTED", ...activePaperRelationWhere() },
+      _avg: { totalScore: true },
+    }),
+    prisma.user.findMany({
+      where: activeChairWhere(),
+      select: {
+        name: true,
+        assignments: {
+          where: { status: "ACTIVE", ...activePaperRelationWhere() },
+          select: {
+            paper: {
+              select: {
+                paperId: true,
+                status: true,
+                session: true,
+              },
+            },
+          },
+        },
+      },
+    }),
   ]);
 
-  const pendingEvaluations = totalEvaluations - completedEvaluations;
-
-  // Calculate average score
-  const allSubmissions = await prisma.evaluation.findMany({
-    where: { status: "SUBMITTED", ...activePaperRelationWhere() },
-    select: { totalScore: true }
-  });
-  
-  const avgScore = allSubmissions.length > 0
-    ? (allSubmissions.reduce((a, b) => a + b.totalScore, 0) / allSubmissions.length).toFixed(1)
-    : "0";
+  const avgScore = avgAgg._avg.totalScore != null ? avgAgg._avg.totalScore.toFixed(1) : "0";
 
   return (
     <div className="space-y-8 max-w-7xl mx-auto p-2">
+      <AutoRefresh interval={30000} />
       {/* Premium Header */}
       <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 p-8 text-white shadow-xl">
         <div className="absolute top-0 right-0 p-12 opacity-10 pointer-events-none">
@@ -184,7 +198,7 @@ export default async function AdminDashboardPage() {
           </div>
         </div>
 
-        <ChairProgressBars />
+        <ChairProgressBars chairs={chairs} />
       </div>
     </div>
   );

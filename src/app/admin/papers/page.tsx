@@ -10,11 +10,13 @@ import { FileText, Sparkles } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 export default async function PapersPage() {
-  const papers = await getPapers();
-  const chairs = await prisma.user.findMany({
-    where: { ...activeChairWhere(), status: "ACTIVE" },
-    select: { id: true, name: true, username: true }
-  });
+  const [papers, chairs] = await Promise.all([
+    getPapers(),
+    prisma.user.findMany({
+      where: { ...activeChairWhere(), status: "ACTIVE" },
+      select: { id: true, name: true, username: true }
+    }),
+  ]);
 
   return (
     <div className="space-y-8 max-w-7xl mx-auto p-2">

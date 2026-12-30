@@ -1,6 +1,5 @@
 import { prisma } from "@/lib/db";
 import { activeChairWhere, activeFeedbackWhere, activePaperRelationWhere, activePaperWhere } from "@/lib/conference";
-import { auth } from "@/lib/auth";
 import { 
   Download, 
   FileSpreadsheet, 
@@ -16,8 +15,6 @@ import {
 } from "lucide-react";
 
 export default async function ReportsPage() {
-  const session = await auth();
-
   const [
     papersCount,
     evalsCount,

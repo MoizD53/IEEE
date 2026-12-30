@@ -60,7 +60,7 @@ export default async function ChairLayout({ children }: { children: React.ReactN
             <p className="text-[11px] text-slate-500 font-medium">Logged in as</p>
             <p className="text-sm font-medium text-slate-200 truncate">{formattedName}</p>
           </div>
-          <SignOutButton className="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors w-full text-left">
+          <SignOutButton requireFeedbackCheck className="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors w-full text-left">
             <LogOut size={16} />
             Sign Out
           </SignOutButton>
@@ -81,7 +81,7 @@ export default async function ChairLayout({ children }: { children: React.ReactN
           <MessageSquareHeart size={20} />
           <span className="text-[10px] font-medium">Feedback</span>
         </Link>
-        <SignOutButton className="flex flex-col items-center gap-1 p-2 text-slate-500 hover:text-red-600">
+        <SignOutButton requireFeedbackCheck className="flex flex-col items-center gap-1 p-2 text-slate-500 hover:text-red-600">
           <LogOut size={20} />
           <span className="text-[10px] font-medium">Logout</span>
         </SignOutButton>

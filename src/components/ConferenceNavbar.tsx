@@ -204,7 +204,10 @@ export default function ConferenceNavbar({
                 </div>
 
                 <div className="border-t border-slate-100 pt-1">
-                  <SignOutButton className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold text-red-600 hover:bg-red-50/80 transition-colors w-full text-left" />
+                  <SignOutButton
+                    requireFeedbackCheck={roleTitle === "Session Chair"}
+                    className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold text-red-600 hover:bg-red-50/80 transition-colors w-full text-left"
+                  />
                 </div>
               </div>
             )}

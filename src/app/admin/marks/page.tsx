@@ -8,9 +8,28 @@ export const dynamic = "force-dynamic";
 export default async function MarksPage() {
   const evaluations = await prisma.evaluation.findMany({
     where: activePaperRelationWhere(),
-    include: {
-      paper: true,
-      chair: true,
+    select: {
+      id: true,
+      relevanceNoveltyScore: true,
+      technicalMethodologyScore: true,
+      resultsContributionScore: true,
+      presentationClarityScore: true,
+      qaKnowledgeScore: true,
+      totalScore: true,
+      recommended: true,
+      paper: {
+        select: {
+          paperId: true,
+          title: true,
+          authors: true,
+          track: true,
+        },
+      },
+      chair: {
+        select: {
+          name: true,
+        },
+      },
     },
     orderBy: {
       totalScore: "desc",

@@ -6,22 +6,32 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { checkFeedbackStatus } from "@/lib/actions/conference-feedback";
 
-export default function SignOutButton({ className, children }: { className?: string, children?: React.ReactNode }) {
+export default function SignOutButton({
+  className,
+  children,
+  requireFeedbackCheck = false,
+}: {
+  className?: string;
+  children?: React.ReactNode;
+  requireFeedbackCheck?: boolean;
+}) {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
   const handleSignOut = async () => {
     setLoading(true);
-    try {
-      const res = await checkFeedbackStatus();
-      if (res.success && !res.hasGivenFeedback) {
-        alert("Conference Feedback is compulsory. Please submit your feedback before signing out.");
-        router.push("/chair/feedback");
-        setLoading(false);
-        return;
+    if (requireFeedbackCheck) {
+      try {
+        const res = await checkFeedbackStatus();
+        if (res.success && !res.hasGivenFeedback) {
+          alert("Conference Feedback is compulsory. Please submit your feedback before signing out.");
+          router.push("/chair/feedback");
+          setLoading(false);
+          return;
+        }
+      } catch (err) {
+        console.error(err);
       }
-    } catch (err) {
-      console.error(err);
     }
     await signOut({ callbackUrl: "/login" });
   };

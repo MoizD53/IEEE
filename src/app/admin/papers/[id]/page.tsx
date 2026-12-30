@@ -9,32 +9,60 @@ import { ArrowLeft } from "lucide-react";
 
 export default async function PaperDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const paper = await prisma.paper.findFirst({
-    where: { id, ...activePaperWhere() },
-    include: {
-      assignments: {
-        include: { chair: true }
-      },
-      evaluations: {
-        include: { chair: true }
-      },
-      authorAttendances: {
-        where: { conferenceId: ACTIVE_CONFERENCE_ID },
-        include: {
-          markedBy: { select: { name: true } },
-          correctedBy: { select: { name: true } },
+  const [paper, allChairs] = await Promise.all([
+    prisma.paper.findFirst({
+      where: { id, ...activePaperWhere() },
+      include: {
+        assignments: {
+          select: {
+            id: true,
+            chairId: true,
+            assignedAt: true,
+            status: true,
+            chair: {
+              select: {
+                id: true,
+                name: true,
+                username: true,
+              },
+            },
+          },
         },
-        orderBy: { markedAt: "desc" }
+        evaluations: {
+          select: {
+            id: true,
+            relevanceNoveltyScore: true,
+            technicalMethodologyScore: true,
+            resultsContributionScore: true,
+            presentationClarityScore: true,
+            qaKnowledgeScore: true,
+            totalScore: true,
+            recommended: true,
+            feedbackText: true,
+            chair: {
+              select: {
+                name: true,
+              },
+            },
+          },
+        },
+        authorAttendances: {
+          where: { conferenceId: ACTIVE_CONFERENCE_ID },
+          include: {
+            markedBy: { select: { name: true } },
+            correctedBy: { select: { name: true } },
+          },
+          orderBy: { markedAt: "desc" }
+        }
       }
-    }
-  });
+    }),
+    prisma.user.findMany({
+      where: { ...activeChairWhere(), status: "ACTIVE" },
+      select: { id: true, name: true, username: true }
+    }),
+  ]);
 
   if (!paper) notFound();
-
-  const allChairs = await prisma.user.findMany({
-    where: { ...activeChairWhere(), status: "ACTIVE" },
-    select: { id: true, name: true, username: true }
-  });
 
   // Filter out already assigned chairs
   const activeAssignmentChairIds = paper.assignments

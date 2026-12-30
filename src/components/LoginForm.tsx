@@ -31,7 +31,6 @@ export default function LoginForm() {
         setLoading(false);
       } else {
         router.push("/");
-        router.refresh();
       }
     } catch {
       setError("An unexpected authentication error occurred. Please try again.");

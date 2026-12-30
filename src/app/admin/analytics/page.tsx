@@ -5,7 +5,30 @@ import { BarChart3 } from "lucide-react";
 
 export default async function AnalyticsPage() {
   const evaluations = await prisma.evaluation.findMany({
-    where: { status: "SUBMITTED", ...activePaperRelationWhere() }
+    where: { status: "SUBMITTED", ...activePaperRelationWhere() },
+    select: {
+      id: true,
+      relevanceNoveltyScore: true,
+      technicalMethodologyScore: true,
+      resultsContributionScore: true,
+      presentationClarityScore: true,
+      qaKnowledgeScore: true,
+      totalScore: true,
+      recommended: true,
+      paper: {
+        select: {
+          id: true,
+          paperId: true,
+          title: true,
+        },
+      },
+      chair: {
+        select: {
+          name: true,
+        },
+      },
+    },
+    orderBy: { totalScore: 'desc' },
   });
 
   const total = evaluations.length;
@@ -42,11 +65,7 @@ export default async function AnalyticsPage() {
     { name: '41-50 Marks', count: d41_50 },
   ];
 
-  const recommendedEvaluations = await prisma.evaluation.findMany({
-    where: { status: "SUBMITTED", recommended: true, ...activePaperRelationWhere() },
-    include: { paper: true, chair: { select: { name: true } } },
-    orderBy: { totalScore: 'desc' }
-  });
+  const recommendedEvaluations = evaluations.filter(e => e.recommended);
 
   return (
     <div className="space-y-8 max-w-7xl mx-auto p-2 pb-10">

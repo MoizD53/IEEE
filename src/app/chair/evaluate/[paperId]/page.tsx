@@ -12,18 +12,36 @@ export default async function EvaluatePaperPage({ params }: { params: Promise<{ 
   const session = await auth();
   if (!session) redirect("/login");
 
-  const paper = await prisma.paper.findFirst({
-    where: { id: paperId, ...activePaperWhere() },
-    include: {
-      assignments: {
-        where: { status: "ACTIVE" },
-        include: { chair: { select: { id: true, name: true, email: true } } }
-      },
-      evaluations: {
-        where: { chairId: session.user.id }
+  const [paper, unevaluatedAssignments] = await Promise.all([
+    prisma.paper.findFirst({
+      where: { id: paperId, ...activePaperWhere() },
+      include: {
+        assignments: {
+          where: { status: "ACTIVE" },
+          include: { chair: { select: { id: true, name: true, email: true } } }
+        },
+        evaluations: {
+          where: { chairId: session.user.id }
+        }
       }
-    }
-  });
+    }),
+    prisma.paperAssignment.findMany({
+      where: { 
+        chairId: session.user.id, 
+        status: "ACTIVE",
+        paper: {
+          ...activePaperWhere(),
+          evaluations: {
+            none: {
+              chairId: session.user.id,
+              status: "SUBMITTED"
+            }
+          }
+        }
+      },
+      include: { paper: { select: { id: true, paperId: true, title: true } } }
+    }),
+  ]);
 
   const isAssignedToUser = paper?.assignments.some(a => a.chairId === session.user.id);
   if (!paper || !isAssignedToUser) {
@@ -36,23 +54,6 @@ export default async function EvaluatePaperPage({ params }: { params: Promise<{ 
 
   const existingEval = paper.evaluations[0];
   const isSubmitted = existingEval?.status === "SUBMITTED";
-
-  const unevaluatedAssignments = await prisma.paperAssignment.findMany({
-    where: { 
-      chairId: session.user.id, 
-      status: "ACTIVE",
-      paper: {
-        ...activePaperWhere(),
-        evaluations: {
-          none: {
-            chairId: session.user.id,
-            status: "SUBMITTED"
-          }
-        }
-      }
-    },
-    include: { paper: { select: { id: true, paperId: true, title: true } } }
-  });
   
   const unevaluatedPapers = unevaluatedAssignments
     .map(a => a.paper)
