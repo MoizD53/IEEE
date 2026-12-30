@@ -47,7 +47,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             {/* Brand Typography & Hierarchy */}
             <div className="flex flex-col justify-center min-w-0">
               <span className="text-[9.5px] font-bold uppercase tracking-[0.14em] text-blue-400/90 leading-none mb-1">
-                IEEE Conference 2026
+                IEEE Conference 2027
               </span>
               <h1 className="text-[18px] leading-tight font-bold tracking-tight text-white flex items-center gap-1.5">
                 <span className="font-semibold text-slate-300">IEEE</span>

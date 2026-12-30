@@ -199,7 +199,7 @@ export default function ConferenceNavbar({
                 <div className="py-1">
                   <div className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-600">
                     <ShieldCheck size={14} className="text-emerald-500" />
-                    <span>IEEE Gujarat Section 2026</span>
+                    <span>IEEE Gujarat Section 2027</span>
                   </div>
                 </div>
 
