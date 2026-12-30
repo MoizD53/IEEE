@@ -92,6 +92,27 @@ export default function ConferenceNavbar({
             </div>
           </div>
 
+          {/* Center Powered by DuoKarma Branding */}
+          <div className="hidden md:flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-50/90 border border-slate-200/80 shadow-[0_1px_4px_rgba(15,23,42,0.04)] shrink-0 select-none">
+            <Image
+              src="/logo-duokarma.png"
+              alt="DuoKarma"
+              width={26}
+              height={26}
+              priority
+              unoptimized
+              className="w-[24px] h-[24px] sm:w-[26px] sm:h-[26px] rounded-[7px] object-contain shrink-0 shadow-xs"
+            />
+            <div className="flex flex-col leading-none">
+              <span className="text-[9px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                Powered by
+              </span>
+              <span className="text-[13px] font-bold tracking-tight text-slate-900 mt-0.5">
+                DuoKarma
+              </span>
+            </div>
+          </div>
+
           {/* Right-Side Badges */}
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <span className="hidden lg:inline-flex items-center px-5 py-2 rounded-full text-[13px] font-bold bg-gradient-to-br from-[#002855] via-[#004A8F] to-[#00629B] border border-blue-400/30 text-white tracking-widest uppercase shadow-[0_4px_16px_rgba(0,40,85,0.25)] select-none">
