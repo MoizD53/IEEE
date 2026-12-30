@@ -103,7 +103,7 @@ export default function ConferenceNavbar({
               unoptimized
               className="w-[32px] h-[32px] sm:w-[36px] sm:h-[36px] rounded-[9px] object-contain shrink-0 shadow-xs"
             />
-            <span className="text-[17px] sm:text-[19px] font-extrabold tracking-tight text-slate-900 leading-none pr-0.5">
+            <span className="font-[family-name:var(--font-brand)] text-[18px] sm:text-[20px] font-bold tracking-[0.06em] text-slate-900 leading-none pr-1">
               DuoKarma
             </span>
           </div>
