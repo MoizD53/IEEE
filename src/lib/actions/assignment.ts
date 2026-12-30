@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/db";
-import { activePaperWhere } from "@/lib/conference";
+import { activeChairWhere, activePaperWhere } from "@/lib/conference";
 import { revalidatePath } from "next/cache";
 import { withAdminAuth } from "@/lib/safe-action";
 import { z } from "zod";
@@ -27,22 +27,24 @@ export const assignPaper = withAdminAuth(async (user, paperId: string, chairId: 
       return { success: false, error: "Target paper not found in the active conference." };
     }
 
-    // Verify the chair exists and is a SESSION_CHAIR (prevent role escalation via assignment)
+    // Verify the chair exists and is an active SESSION_CHAIR in the active conference
     const chair = await prisma.user.findFirst({
-      where: { id: parsed.data.chairId, role: "SESSION_CHAIR", status: "ACTIVE" },
+      where: { id: parsed.data.chairId, ...activeChairWhere(), status: "ACTIVE" },
       select: { id: true }
     });
     if (!chair) {
       return { success: false, error: "Target chair not found or is not an active session chair." };
     }
 
-    // Check if paper already has an active assignment
-    const existingActiveAssignment = await prisma.paperAssignment.findFirst({
-      where: { paperId: parsed.data.paperId, status: "ACTIVE" }
+    // Allow up to 2 co-chairs per paper in the active conference
+    const activeAssignments = await prisma.paperAssignment.findMany({
+      where: { paperId: parsed.data.paperId, status: "ACTIVE" },
+      select: { chairId: true }
     });
-    
-    if (existingActiveAssignment && existingActiveAssignment.chairId !== parsed.data.chairId) {
-      return { success: false, error: "This paper is already assigned to a session chair. Only one chair per paper is allowed." };
+
+    const alreadyAssigned = activeAssignments.some(a => a.chairId === parsed.data.chairId);
+    if (!alreadyAssigned && activeAssignments.length >= 2) {
+      return { success: false, error: "This paper already has two co-chairs assigned. Maximum two co-chairs per paper are allowed." };
     }
 
     const existing = await prisma.paperAssignment.findUnique({

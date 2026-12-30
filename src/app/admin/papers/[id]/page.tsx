@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/db";
-import { activePaperWhere } from "@/lib/conference";
+import { activeChairWhere, activePaperWhere } from "@/lib/conference";
 import { notFound } from "next/navigation";
 import AssignChairForm from "@/components/admin/AssignChairForm";
 import AssignmentList from "@/components/admin/AssignmentList";
@@ -23,7 +23,7 @@ export default async function PaperDetailPage({ params }: { params: Promise<{ id
   if (!paper) notFound();
 
   const allChairs = await prisma.user.findMany({
-    where: { role: "SESSION_CHAIR", status: "ACTIVE" },
+    where: { ...activeChairWhere(), status: "ACTIVE" },
     select: { id: true, name: true, username: true }
   });
 
@@ -107,12 +107,12 @@ export default async function PaperDetailPage({ params }: { params: Promise<{ id
               <span className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">👥</span>
               Assignments
             </h2>
-            {activeAssignmentChairIds.length === 0 ? (
+            {activeAssignmentChairIds.length < 2 ? (
               <AssignChairForm paperId={paper.id} chairs={availableChairs} />
             ) : (
               <div className="mb-4 p-4 bg-emerald-50/80 text-emerald-800 text-sm font-medium rounded-xl border border-emerald-200 shadow-sm flex items-start gap-3">
                 <span className="text-emerald-600 mt-0.5">✓</span>
-                This paper is assigned. A paper can only have one session chair.
+                Both co-chairs are assigned to this paper (maximum 2 co-chairs per paper).
               </div>
             )}
             <div className="mt-auto pt-6">

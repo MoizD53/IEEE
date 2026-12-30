@@ -10,6 +10,7 @@ datasource db {
 
 model User {
   id                  String               @id @default(cuid())
+  conferenceId        String               @default("cicon-2026")
   name                String
   username            String               @unique
   passwordHash        String
@@ -24,12 +25,14 @@ model User {
   evaluations         Evaluation[]
   conferenceFeedbacks ConferenceFeedback[]
   auditLogs           AuditLog[]
+
+  @@index([conferenceId])
 }
 
 model Paper {
   id           String            @id @default(cuid())
   conferenceId String            @default("cicon-2026")
-  paperId      String            @unique
+  paperId      String
   title        String
   authors      String
   abstract     String
@@ -43,6 +46,7 @@ model Paper {
   assignments  PaperAssignment[]
   evaluations  Evaluation[]
 
+  @@unique([conferenceId, paperId])
   @@index([conferenceId])
 }
 

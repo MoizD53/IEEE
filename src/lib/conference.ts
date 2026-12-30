@@ -24,3 +24,7 @@ export function activeFeedbackWhere() {
 export function activePaperRelationWhere() {
   return { paper: { conferenceId: ACTIVE_CONFERENCE_ID } };
 }
+
+export function activeChairWhere() {
+  return { role: "SESSION_CHAIR", conferenceId: ACTIVE_CONFERENCE_ID };
+}

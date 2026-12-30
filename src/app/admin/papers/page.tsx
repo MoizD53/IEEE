@@ -3,6 +3,7 @@ import PaperList from "@/components/admin/PaperList";
 import GlobalAssignForm from "@/components/admin/GlobalAssignForm";
 import { getPapers } from "@/lib/actions/paper";
 import { prisma } from "@/lib/db";
+import { activeChairWhere } from "@/lib/conference";
 
 import { FileText, Sparkles } from "lucide-react";
 
@@ -11,7 +12,7 @@ export const dynamic = "force-dynamic";
 export default async function PapersPage() {
   const papers = await getPapers();
   const chairs = await prisma.user.findMany({
-    where: { role: "SESSION_CHAIR", status: "ACTIVE" },
+    where: { ...activeChairWhere(), status: "ACTIVE" },
     select: { id: true, name: true, username: true }
   });
 

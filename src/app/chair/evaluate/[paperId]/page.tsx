@@ -16,7 +16,8 @@ export default async function EvaluatePaperPage({ params }: { params: Promise<{ 
     where: { id: paperId, ...activePaperWhere() },
     include: {
       assignments: {
-        where: { chairId: session.user.id, status: "ACTIVE" }
+        where: { status: "ACTIVE" },
+        include: { chair: { select: { id: true, name: true, email: true } } }
       },
       evaluations: {
         where: { chairId: session.user.id }
@@ -24,9 +25,14 @@ export default async function EvaluatePaperPage({ params }: { params: Promise<{ 
     }
   });
 
-  if (!paper || paper.assignments.length === 0) {
+  const isAssignedToUser = paper?.assignments.some(a => a.chairId === session.user.id);
+  if (!paper || !isAssignedToUser) {
     notFound();
   }
+
+  const coChairs = paper.assignments
+    .filter(a => a.chairId !== session.user.id)
+    .map(a => a.chair);
 
   const existingEval = paper.evaluations[0];
   const isSubmitted = existingEval?.status === "SUBMITTED";
@@ -123,6 +129,22 @@ export default async function EvaluatePaperPage({ params }: { params: Promise<{ 
                         <span className="text-sm font-medium text-slate-900">{paper.session}</span>
                       </div>
                     )}
+                  </div>
+                </>
+              )}
+              {coChairs.length > 0 && (
+                <>
+                  <div className="h-px bg-slate-100" />
+                  <div>
+                    <div className="text-xs font-medium text-slate-500 mb-1">Co-Chair</div>
+                    <div className="space-y-1">
+                      {coChairs.map(c => (
+                        <div key={c.id} className="text-sm font-medium text-slate-900">
+                          {c.name}
+                          {c.email && <span className="block text-xs font-normal text-slate-500">{c.email}</span>}
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </>
               )}

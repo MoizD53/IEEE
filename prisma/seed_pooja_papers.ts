@@ -52,7 +52,7 @@ async function main() {
 
   for (const p of papers) {
     const paper = await prisma.paper.upsert({
-      where: { paperId: p.paperId },
+      where: { conferenceId_paperId: { conferenceId: "cicon-2026", paperId: p.paperId } },
       update: {
         title: p.title,
         authors: p.authors,

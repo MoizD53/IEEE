@@ -41,7 +41,12 @@ export const createPaper = withAdminAuth(async (user, formData: FormData) => {
     const data = parsed.data;
 
     const existingPaper = await prisma.paper.findUnique({
-      where: { paperId: data.paperId }
+      where: {
+        conferenceId_paperId: {
+          conferenceId: ACTIVE_CONFERENCE_ID,
+          paperId: data.paperId,
+        },
+      },
     });
 
     if (existingPaper) {

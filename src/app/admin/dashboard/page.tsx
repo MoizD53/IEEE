@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/db";
-import { activePaperRelationWhere, activePaperWhere } from "@/lib/conference";
+import { activeChairWhere, activePaperRelationWhere, activePaperWhere } from "@/lib/conference";
 import { auth } from "@/lib/auth";
 import Link from "next/link";
 import { FileText, Users, CheckCircle, Clock, Star, TrendingUp, Sparkles, User, FileOutput } from "lucide-react";
@@ -7,7 +7,7 @@ import ChairProgressClient from "@/components/admin/ChairProgressClient";
 
 async function ChairProgressBars() {
   const chairs = await prisma.user.findMany({
-    where: { role: "SESSION_CHAIR" },
+    where: activeChairWhere(),
     include: {
       assignments: {
         where: { status: "ACTIVE", ...activePaperRelationWhere() },
@@ -83,7 +83,7 @@ export default async function AdminDashboardPage() {
     absentPapersCount,
   ] = await Promise.all([
     prisma.paper.count({ where: activePaperWhere() }),
-    prisma.user.count({ where: { role: "SESSION_CHAIR" } }),
+    prisma.user.count({ where: activeChairWhere() }),
     prisma.evaluation.count({ where: activePaperRelationWhere() }),
     prisma.evaluation.count({ where: { status: "SUBMITTED", ...activePaperRelationWhere() } }),
     prisma.evaluation.count({ where: { status: "SUBMITTED", recommended: true, ...activePaperRelationWhere() } }),

@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/db";
-import { activePaperRelationWhere } from "@/lib/conference";
+import { activeChairWhere, activePaperRelationWhere } from "@/lib/conference";
 import { auth } from "@/lib/auth";
 import { NextResponse } from "next/server";
 
@@ -8,7 +8,7 @@ export async function GET() {
   if (session?.user?.role !== "ADMIN") return new NextResponse("Unauthorized", { status: 401 });
 
   const chairs = await prisma.user.findMany({
-    where: { role: "SESSION_CHAIR" },
+    where: activeChairWhere(),
     include: {
       assignments: {
         where: { status: "ACTIVE", ...activePaperRelationWhere() },

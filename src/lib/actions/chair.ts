@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/db";
-import { activePaperRelationWhere } from "@/lib/conference";
+import { ACTIVE_CONFERENCE_ID, activeChairWhere, activePaperRelationWhere } from "@/lib/conference";
 import { revalidatePath } from "next/cache";
 import bcrypt from "bcryptjs";
 import { withAdminAuth } from "@/lib/safe-action";
@@ -23,7 +23,7 @@ const resetPasswordSchema = z.object({
 
 export const getChairs = withAdminAuth(async (user) => {
   return await prisma.user.findMany({
-    where: { role: "SESSION_CHAIR" },
+    where: activeChairWhere(),
     orderBy: { createdAt: "desc" },
     select: {
       id: true,
@@ -76,6 +76,7 @@ export const createChair = withAdminAuth(async (user, formData: FormData) => {
 
     const newChair = await prisma.user.create({
       data: {
+        conferenceId: ACTIVE_CONFERENCE_ID,
         name,
         username,
         email: email || null,
@@ -112,6 +113,13 @@ export const createChair = withAdminAuth(async (user, formData: FormData) => {
 export const toggleChairStatus = withAdminAuth(async (user, chairId: string, currentStatus: string) => {
   try {
     if (!chairId) return { success: false, error: "Invalid chair ID" };
+    const existingChair = await prisma.user.findFirst({
+      where: { id: chairId, ...activeChairWhere() },
+      select: { id: true }
+    });
+    if (!existingChair) {
+      return { success: false, error: "Chair not found in the active conference." };
+    }
     const newStatus = currentStatus === "ACTIVE" ? "INACTIVE" : "ACTIVE";
     const auditAction = newStatus === "INACTIVE" ? "CHAIR_DISABLED" : "CHAIR_ENABLED";
 
@@ -150,13 +158,13 @@ export const resetChairPassword = withAdminAuth(async (user, chairId: string, ne
       return { success: false, error: parsed.error.errors.map(e => e.message).join(", ") };
     }
 
-    const targetChair = await prisma.user.findUnique({
-      where: { id: parsed.data.chairId },
+    const targetChair = await prisma.user.findFirst({
+      where: { id: parsed.data.chairId, ...activeChairWhere() },
       select: { id: true, role: true, username: true }
     });
 
-    if (!targetChair || targetChair.role !== "SESSION_CHAIR") {
-      return { success: false, error: "Target not found or is not a Session Chair." };
+    if (!targetChair) {
+      return { success: false, error: "Target not found or is not a Session Chair in the active conference." };
     }
 
     const passwordHash = await bcrypt.hash(parsed.data.newPassword, 12);
