@@ -93,7 +93,12 @@ export default function ConferenceNavbar({
           </div>
 
           {/* Center DuoKarma Branding */}
-          <div className="hidden md:flex items-center gap-3 px-4 py-1.5 rounded-full bg-slate-50/90 border border-slate-200/80 shadow-[0_1px_4px_rgba(15,23,42,0.04)] shrink-0 select-none">
+          <a
+            href="https://duokarma.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden md:flex items-center gap-3 px-4 py-1.5 rounded-full bg-slate-50/90 border border-slate-200/80 shadow-[0_1px_4px_rgba(15,23,42,0.04)] shrink-0 select-none hover:bg-slate-100 hover:border-slate-300 transition-colors cursor-pointer"
+          >
             <Image
               src="/logo-duokarma.png"
               alt="DuoKarma"
@@ -106,7 +111,7 @@ export default function ConferenceNavbar({
             <span className="font-[family-name:var(--font-brand)] text-[18px] sm:text-[20px] font-bold tracking-[0.06em] text-slate-900 leading-none pr-1">
               DuoKarma
             </span>
-          </div>
+          </a>
 
           {/* Right-Side Badges */}
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
