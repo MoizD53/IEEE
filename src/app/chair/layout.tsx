@@ -22,7 +22,7 @@ export default async function ChairLayout({ children }: { children: React.ReactN
         <div className="p-6">
           <div className="flex items-center gap-3 mb-8">
             <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center p-1 shrink-0">
-              <img src="/logo-karnavati.png" alt="KU" className="max-w-full max-h-full object-contain" />
+              <img src="/logo-svnit.png" alt="SVNIT" className="max-w-full max-h-full object-contain" />
             </div>
             <div>
               <h1 className="text-sm font-semibold text-white tracking-tight">CICON Portal</h1>

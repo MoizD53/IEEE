@@ -28,14 +28,15 @@ export default function LoginPage() {
 
       {/* Right Side: Campus Image */}
       {/* Hidden on mobile, takes 55% width on large screens */}
-      <div className="hidden md:block md:w-1/2 lg:w-[55%] relative">
+      <div className="hidden md:block md:w-1/2 lg:w-[55%] relative overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/login-bg-right.jpg')" }}
+          style={{ backgroundImage: "url('/svnit-bg-right.jpg')" }}
         />
-        {/* Subtle overlay if needed to match branding */}
+        {/* Soft airy wash to match the slate-50 panel aesthetic */}
+        <div className="absolute inset-0 bg-white/30" />
         <div className="absolute inset-0 bg-[#0F172A]/5 mix-blend-multiply" />
-        
+
         {/* Gradient blend on the left edge to seamlessly merge with the bg-slate-50 of the left panel */}
         <div className="absolute inset-y-0 left-0 w-full md:w-[60%] lg:w-[75%] bg-gradient-to-r from-slate-50 via-slate-50/80 to-transparent" />
         <div className="absolute inset-y-0 left-0 w-16 md:w-32 bg-slate-50 [mask-image:linear-gradient(to_right,black,transparent)]" />

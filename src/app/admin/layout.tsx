@@ -38,9 +38,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               {/* Subtle Blue Ambient Glow */}
               <div className="absolute -inset-1 rounded-[18px] bg-blue-500/10 blur-xl pointer-events-none group-hover:bg-blue-500/25 transition-all duration-300"></div>
 
-              {/* KU Logo */}
+              {/* SVNIT Logo */}
               <div className="relative w-12 h-12 rounded-[15px] bg-white flex items-center justify-center shadow-[0_4px_16px_rgba(0,0,0,0.15)] ring-1 ring-inset ring-slate-200 group-hover:-translate-y-0.5 group-hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] transition-all duration-200 overflow-hidden p-1.5">
-                <img src="/logo-karnavati.png" alt="KU" className="max-w-full max-h-full object-contain" />
+                <img src="/logo-svnit.png" alt="SVNIT" className="max-w-full max-h-full object-contain" />
               </div>
             </div>
 

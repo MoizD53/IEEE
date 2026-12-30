@@ -42,18 +42,18 @@ export default function ConferenceNavbar({
     return (
       <header className="w-full max-w-[1320px] mx-auto px-4 pt-4 md:pt-6 z-30 animate-in fade-in duration-300">
         <nav className="min-h-[76px] bg-white/70 backdrop-blur-xl rounded-[24px] px-5 sm:px-7 md:px-8 py-3.5 shadow-[0_8px_32px_rgba(15,23,42,0.08),inset_0_1px_1px_rgba(255,255,255,1)] border border-white/60 flex items-center justify-between gap-4 transition-all ring-1 ring-slate-900/5">
-          {/* Institutional Logos Area: [UID/UIT] | [IEEE Gujarat] | [KU] | [NAAC] */}
+          {/* Institutional Logos Area: [GSCON] | [IEEE Gujarat] | [SVNIT] */}
           <div className="flex items-center gap-3 sm:gap-4 md:gap-6 min-w-0">
-            {/* 1. UID / UIT */}
+            {/* 1. GSCON */}
             <div className="flex items-center shrink-0">
               <Image
-                src="/logo-uid.png"
-                alt="UID / UIT - Ignite Your Ambition"
-                width={85}
-                height={43}
+                src="/logo-gscon.png"
+                alt="GSCON - IEEE Gujarat Section Conference"
+                width={90}
+                height={45}
                 priority
                 unoptimized
-                className="h-[30px] sm:h-[34px] w-auto object-contain hover:opacity-90 transition-opacity"
+                className="h-[34px] sm:h-[38px] w-auto object-contain hover:opacity-90 transition-opacity"
               />
             </div>
 
@@ -76,32 +76,16 @@ export default function ConferenceNavbar({
             {/* Divider 2 */}
             <div className="h-8 w-px bg-slate-200 opacity-60 shrink-0 hidden sm:block"></div>
 
-            {/* 3. Karnavati University */}
+            {/* 3. SVNIT Surat */}
             <div className="flex items-center shrink-0 hidden sm:flex">
               <Image
-                src="/logo-karnavati.png"
-                alt="Karnavati University"
+                src="/logo-svnit.png"
+                alt="SVNIT Surat"
                 width={50}
                 height={46}
                 priority
                 unoptimized
-                className="h-[32px] sm:h-[36px] w-auto object-contain hover:opacity-90 transition-opacity"
-              />
-            </div>
-
-            {/* Divider 3 */}
-            <div className="h-8 w-px bg-slate-200 opacity-60 shrink-0 hidden md:block"></div>
-
-            {/* 4. NAAC A+ */}
-            <div className="flex items-center shrink-0 hidden md:flex">
-              <Image
-                src="/logo-naac.png"
-                alt="NAAC Grade A+ Accredited University"
-                width={75}
-                height={46}
-                priority
-                unoptimized
-                className="h-[30px] sm:h-[34px] w-auto object-contain hover:opacity-90 transition-opacity"
+                className="h-[36px] sm:h-[40px] w-auto object-contain hover:opacity-90 transition-opacity"
               />
             </div>
           </div>
@@ -109,7 +93,7 @@ export default function ConferenceNavbar({
           {/* Right-Side Badges */}
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <span className="hidden lg:inline-flex items-center px-5 py-2 rounded-full text-[13px] font-bold bg-gradient-to-br from-[#002855] via-[#004A8F] to-[#00629B] border border-blue-400/30 text-white tracking-widest uppercase shadow-[0_4px_16px_rgba(0,40,85,0.25)] select-none">
-              IEEE Conference 2026
+              IEEE Conference 2027
             </span>
           </div>
         </nav>
@@ -127,13 +111,13 @@ export default function ConferenceNavbar({
         <div className="flex items-center gap-3 sm:gap-4 md:gap-5 lg:gap-6 min-w-0">
           <div className="flex items-center shrink-0">
             <Image
-              src="/logo-uid.png"
-              alt="UID / UIT"
-              width={85}
-              height={43}
+              src="/logo-gscon.png"
+              alt="GSCON - IEEE Gujarat Section Conference"
+              width={90}
+              height={45}
               priority
               unoptimized
-              className="h-[32px] sm:h-[34px] md:h-[36px] w-auto object-contain hover:opacity-90 transition-opacity"
+              className="h-[34px] sm:h-[36px] md:h-[38px] w-auto object-contain hover:opacity-90 transition-opacity"
             />
           </div>
 
@@ -155,27 +139,13 @@ export default function ConferenceNavbar({
 
           <div className="flex items-center shrink-0 hidden sm:flex">
             <Image
-              src="/logo-karnavati.png"
-              alt="Karnavati University"
+              src="/logo-svnit.png"
+              alt="SVNIT Surat"
               width={50}
               height={46}
               priority
               unoptimized
-              className="h-[34px] sm:h-[36px] md:h-[38px] w-auto object-contain hover:opacity-90 transition-opacity"
-            />
-          </div>
-
-          <div className="h-8 w-px bg-slate-200 opacity-60 shrink-0 hidden md:block"></div>
-
-          <div className="flex items-center shrink-0 hidden md:flex">
-            <Image
-              src="/logo-naac.png"
-              alt="NAAC Grade A+ Accredited University"
-              width={75}
-              height={46}
-              priority
-              unoptimized
-              className="h-[32px] sm:h-[34px] md:h-[36px] w-auto object-contain hover:opacity-90 transition-opacity"
+              className="h-[36px] sm:h-[38px] md:h-[40px] w-auto object-contain hover:opacity-90 transition-opacity"
             />
           </div>
         </div>

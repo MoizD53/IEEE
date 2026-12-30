@@ -48,16 +48,14 @@ export default function LoginForm() {
         {/* University Logo */}
         <div className="mb-3 flex justify-center items-center">
           <Image
-            src="/logo-ku-login.png"
-            alt="Karnavati University"
+            src="/logo-svnit.png"
+            alt="SVNIT Surat"
             width={120}
-            height={100}
+            height={110}
             unoptimized
-            className="h-20 w-auto object-contain"
+            className="h-24 w-auto object-contain"
           />
         </div>
-
-        {/* Removed Security Indicator Badge */}
 
         {/* Primary Title */}
         <h2 className="text-2xl sm:text-[27px] font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight mt-2">
