@@ -57,9 +57,9 @@ export default function LoginForm() {
         </div>
 
         {/* Primary Title */}
-        <h2 className="text-2xl sm:text-[27px] font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight mt-2">
+        <h1 className="text-2xl sm:text-[27px] font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight mt-2">
           GSCON 2027 Session Portal
-        </h2>
+        </h1>
 
         {/* Subtitle */}
         <p className="mt-1 text-xs sm:text-[13px] text-[#64748B] leading-normal max-w-sm">

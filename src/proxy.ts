@@ -6,10 +6,12 @@ export async function proxy(request: NextRequest) {
   const session = await auth();
   const { pathname } = request.nextUrl;
 
-  // Allow public assets, images, auth api and login
+  // Allow public assets, images, SEO files, auth api and login
   if (
     pathname.startsWith("/api/auth") ||
     pathname === "/login" ||
+    pathname === "/robots.txt" ||
+    pathname === "/sitemap.xml" ||
     /\.(png|jpg|jpeg|gif|webp|svg|ico|pdf)$/i.test(pathname)
   ) {
     return NextResponse.next();
