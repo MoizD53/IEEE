@@ -10,12 +10,14 @@ interface ConferenceNavbarProps {
   variant?: "floating" | "portal";
   roleTitle?: string;
   userName?: string;
+  mobileMenu?: React.ReactNode;
 }
 
 export default function ConferenceNavbar({
   variant = "portal",
   roleTitle = "Administrator",
   userName = "Portal admin",
+  mobileMenu,
 }: ConferenceNavbarProps) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -40,10 +42,10 @@ export default function ConferenceNavbar({
   // =========================================================================
   if (variant === "floating") {
     return (
-      <header className="w-full max-w-[1320px] mx-auto px-4 pt-4 md:pt-6 z-30 animate-in fade-in duration-300">
-        <nav className="min-h-[76px] bg-white rounded-[24px] px-5 sm:px-7 md:px-8 py-3.5 shadow-[0_8px_32px_rgba(15,23,42,0.08)] border border-slate-200/80 flex items-center justify-between gap-4 transition-all ring-1 ring-slate-900/5">
+      <header className="w-full max-w-[1320px] mx-auto px-3 sm:px-4 pt-3 sm:pt-4 md:pt-6 z-30 animate-in fade-in duration-300">
+        <nav className="min-h-[64px] sm:min-h-[76px] bg-white rounded-[20px] sm:rounded-[24px] px-3.5 sm:px-6 md:px-8 py-2.5 sm:py-3.5 shadow-[0_8px_32px_rgba(15,23,42,0.08)] border border-slate-200/80 flex items-center justify-between gap-2 sm:gap-4 transition-all ring-1 ring-slate-900/5">
           {/* Institutional Logos Area: [GSCON] | [IEEE Gujarat] | [SVNIT] */}
-          <div className="flex items-center gap-3 sm:gap-4 md:gap-6 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-4 md:gap-6 min-w-0">
             {/* 1. GSCON */}
             <div className="flex items-center shrink-0">
               <Image
@@ -53,15 +55,15 @@ export default function ConferenceNavbar({
                 height={45}
                 priority
                 unoptimized
-                className="h-[34px] sm:h-[38px] w-auto object-contain hover:opacity-90 transition-opacity"
+                className="h-[28px] sm:h-[38px] w-auto object-contain hover:opacity-90 transition-opacity"
               />
             </div>
 
             {/* Divider 1 */}
-            <div className="h-8 w-px bg-slate-200 opacity-60 shrink-0"></div>
+            <div className="h-6 sm:h-8 w-px bg-slate-200 opacity-60 shrink-0"></div>
 
             {/* 2. IEEE Gujarat Section */}
-            <div className="flex items-center shrink-0 px-0.5 sm:px-1">
+            <div className="flex items-center shrink min-w-0 px-0.5 sm:px-1">
               <Image
                 src="/logo-ieee-gujarat.png"
                 alt="IEEE Gujarat Section"
@@ -69,7 +71,7 @@ export default function ConferenceNavbar({
                 height={43}
                 priority
                 unoptimized
-                className="h-[30px] sm:h-[34px] w-auto object-contain hover:opacity-90 transition-opacity"
+                className="h-[24px] sm:h-[34px] w-auto max-w-full object-contain hover:opacity-90 transition-opacity"
               />
             </div>
 
@@ -105,10 +107,12 @@ export default function ConferenceNavbar({
   // PORTAL VARIANT (ADMIN & CHAIR DASHBOARDS)
   // =========================================================================
   return (
-    <header className="w-full px-4 md:px-6 pt-3.5 md:pt-4 pb-2 z-20">
-      <nav className="h-[74px] bg-white/70 backdrop-blur-xl rounded-[24px] px-6 border border-white/60 shadow-[0_8px_32px_rgba(15,23,42,0.08),inset_0_1px_1px_rgba(255,255,255,1)] flex items-center justify-between transition-all ring-1 ring-slate-900/5">
+    <header className="w-full px-3 sm:px-4 md:px-6 pt-3 md:pt-4 pb-2 z-20">
+      <nav className="min-h-[64px] sm:h-[74px] bg-white/80 backdrop-blur-xl rounded-[20px] sm:rounded-[24px] px-3 sm:px-5 lg:px-6 py-2 border border-white/60 shadow-[0_8px_32px_rgba(15,23,42,0.08),inset_0_1px_1px_rgba(255,255,255,1)] flex items-center justify-between gap-2 sm:gap-4 transition-all ring-1 ring-slate-900/5">
         {/* Left Brand Area */}
-        <div className="flex items-center gap-3 sm:gap-4 md:gap-5 lg:gap-6 min-w-0">
+        <div className="flex items-center gap-2 sm:gap-3.5 lg:gap-5 min-w-0">
+          {mobileMenu && <div className="shrink-0">{mobileMenu}</div>}
+
           <div className="flex items-center shrink-0">
             <Image
               src="/logo-gscon.png"
@@ -117,13 +121,13 @@ export default function ConferenceNavbar({
               height={45}
               priority
               unoptimized
-              className="h-[34px] sm:h-[36px] md:h-[38px] w-auto object-contain hover:opacity-90 transition-opacity"
+              className="h-[26px] sm:h-[34px] lg:h-[38px] w-auto object-contain hover:opacity-90 transition-opacity"
             />
           </div>
 
-          <div className="h-8 w-px bg-slate-200 opacity-60 shrink-0"></div>
+          <div className="h-6 sm:h-8 w-px bg-slate-200 opacity-60 shrink-0"></div>
 
-          <div className="flex items-center shrink-0 px-0.5 sm:px-1">
+          <div className="flex items-center shrink min-w-0 px-0.5">
             <Image
               src="/logo-ieee-gujarat.png"
               alt="IEEE Gujarat Section"
@@ -131,13 +135,13 @@ export default function ConferenceNavbar({
               height={43}
               priority
               unoptimized
-              className="h-[32px] sm:h-[34px] md:h-[36px] w-auto object-contain hover:opacity-90 transition-opacity"
+              className="h-[22px] sm:h-[30px] lg:h-[34px] w-auto max-w-full object-contain hover:opacity-90 transition-opacity"
             />
           </div>
 
           <div className="h-8 w-px bg-slate-200 opacity-60 shrink-0 hidden sm:block"></div>
 
-          <div className="flex items-center shrink-0 hidden sm:flex">
+          <div className="items-center shrink-0 hidden sm:flex">
             <Image
               src="/logo-svnit.png"
               alt="SVNIT Surat"
@@ -145,15 +149,15 @@ export default function ConferenceNavbar({
               height={46}
               priority
               unoptimized
-              className="h-[36px] sm:h-[38px] md:h-[40px] w-auto object-contain hover:opacity-90 transition-opacity"
+              className="h-[32px] lg:h-[40px] w-auto object-contain hover:opacity-90 transition-opacity"
             />
           </div>
         </div>
 
         {/* Right User Area */}
-        <div className="flex items-center gap-3 sm:gap-4 shrink-0" ref={dropdownRef}>
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0" ref={dropdownRef}>
           {roleTitle && (
-            <span className="hidden md:inline-flex items-center px-5 py-1.5 rounded-full text-[13px] font-bold bg-gradient-to-r from-slate-800 to-slate-900 border border-slate-700 text-white tracking-wide shadow-md select-none uppercase">
+            <span className="hidden xl:inline-flex items-center px-4 py-1.5 rounded-full text-[12px] font-bold bg-gradient-to-r from-slate-800 to-slate-900 border border-slate-700 text-white tracking-wide shadow-md select-none uppercase whitespace-nowrap">
               {roleTitle}
             </span>
           )}

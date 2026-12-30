@@ -89,7 +89,7 @@ export default async function ChairLayout({ children }: { children: React.ReactN
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col pb-20 md:pb-0 min-w-0">
-        <div className="px-4 md:px-8 py-4 border-b border-slate-200/60 bg-white/50 backdrop-blur-md sticky top-0 z-20">
+        <div className="sticky top-0 z-20 bg-white/70 backdrop-blur-md border-b border-slate-200/60">
           <ConferenceNavbar
             variant="portal"
             roleTitle="Session Chair"
@@ -97,7 +97,7 @@ export default async function ChairLayout({ children }: { children: React.ReactN
           />
         </div>
 
-        <main className="p-4 md:p-8 flex-1 overflow-auto">
+        <main className="p-3 sm:p-4 md:p-6 lg:p-8 flex-1 overflow-x-hidden">
           {children}
         </main>
       </div>

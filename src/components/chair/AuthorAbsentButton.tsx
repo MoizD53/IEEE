@@ -63,7 +63,7 @@ export default function AuthorAbsentButton({
   };
 
   return (
-    <div className="flex flex-col items-end gap-1.5">
+    <div className="flex flex-col items-start md:items-end gap-1.5">
       {attendances
         .filter((a) => a.status === "ABSENT")
         .map((a) => (
@@ -92,8 +92,13 @@ export default function AuthorAbsentButton({
       )}
 
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6 space-y-4 text-left">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mark Author Absent"
+        >
+          <div className="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-4 text-left">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h3 className="text-base font-bold text-slate-900">
@@ -105,8 +110,9 @@ export default function AuthorAbsentButton({
               </div>
               <button
                 type="button"
+                aria-label="Close dialog"
                 onClick={() => setOpen(false)}
-                className="text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0"
               >
                 <X size={18} />
               </button>

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import ConferenceNavbar from "@/components/ConferenceNavbar";
 import SignOutButton from "@/components/SignOutButton";
+import AdminMobileNav from "@/components/admin/AdminMobileNav";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
@@ -23,9 +24,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   }
 
   return (
-    <div className="min-h-screen bg-slate-50/70 flex flex-col md:flex-row">
+    <div className="min-h-screen bg-slate-50/70 flex flex-col lg:flex-row">
       {/* Enterprise-Grade Admin Sidebar */}
-      <aside className="w-64 bg-gradient-to-b from-[#0F172A] via-[#0B132B] to-[#070D1A] text-slate-100 min-h-screen p-5 flex flex-col hidden md:flex shrink-0 border-r border-slate-800/80 shadow-2xl">
+      <aside className="w-64 bg-gradient-to-b from-[#0F172A] via-[#0B132B] to-[#070D1A] text-slate-100 min-h-screen p-5 flex-col hidden lg:flex shrink-0 border-r border-slate-800/80 shadow-2xl">
         {/* ========================================================= */}
         {/* PREMIUM ENTERPRISE CONFERENCE BRANDING BLOCK              */}
         {/* ========================================================= */}
@@ -126,9 +127,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           variant="portal"
           roleTitle="Administrator"
           userName={session.user.name || "Portal admin"}
+          mobileMenu={<AdminMobileNav />}
         />
 
-        <main className="p-4 md:p-8 flex-1 overflow-auto">
+        <main className="p-3 sm:p-4 md:p-6 lg:p-8 flex-1 overflow-x-hidden">
           {children}
         </main>
       </div>

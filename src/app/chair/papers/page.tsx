@@ -42,14 +42,14 @@ export default async function ChairPapersPage() {
           </p>
         </div>
         
-        <div className="flex items-center gap-2 bg-white p-1 rounded-lg border border-slate-200 self-start md:self-end">
-          <div className="px-3 py-1.5 bg-slate-100 text-slate-800 rounded-md font-medium text-sm">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 bg-white p-1 rounded-lg border border-slate-200 self-start md:self-end max-w-full">
+          <div className="px-2.5 sm:px-3 py-1.5 bg-slate-100 text-slate-800 rounded-md font-medium text-xs sm:text-sm whitespace-nowrap">
             All ({assignments.length})
           </div>
-          <div className="px-3 py-1.5 text-slate-500 hover:text-slate-700 font-medium text-sm cursor-pointer transition-colors">
+          <div className="px-2.5 sm:px-3 py-1.5 text-slate-500 hover:text-slate-700 font-medium text-xs sm:text-sm cursor-pointer transition-colors whitespace-nowrap">
             Evaluated ({evaluatedCount})
           </div>
-          <div className="px-3 py-1.5 text-slate-500 hover:text-slate-700 font-medium text-sm cursor-pointer transition-colors">
+          <div className="px-2.5 sm:px-3 py-1.5 text-slate-500 hover:text-slate-700 font-medium text-xs sm:text-sm cursor-pointer transition-colors whitespace-nowrap">
             Pending ({assignments.length - evaluatedCount})
           </div>
         </div>

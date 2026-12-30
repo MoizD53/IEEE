@@ -25,16 +25,15 @@ const COLORS = ['#10b981', '#ef4444'];
 
 export function RecommendationPieChart({ data }: { data: any[] }) {
   return (
-    <div className="h-64">
+    <div className="h-64 sm:h-72">
       <ResponsiveContainer width="100%" height="100%">
         <PieChart>
           <Pie
             data={data}
             cx="50%"
-            cy="50%"
-            labelLine={true}
-            label={({ name, percent }) => `${name} ${((percent || 0) * 100).toFixed(0)}%`}
-            outerRadius={80}
+            cy="46%"
+            labelLine={false}
+            outerRadius={72}
             fill="#8884d8"
             dataKey="value"
           >

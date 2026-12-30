@@ -39,7 +39,7 @@ export default function LoginForm() {
   };
 
   return (
-    <div className="w-full max-w-[500px] bg-white px-7 sm:px-9 py-8 sm:py-9 rounded-[26px] shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-slate-200 relative z-10 transition-all animate-in fade-in duration-500">
+    <div className="w-full max-w-[500px] bg-white px-5 sm:px-9 py-6 sm:py-9 rounded-[22px] sm:rounded-[26px] shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-slate-200 relative z-10 transition-all animate-in fade-in duration-500">
       {/* ========================================================= */}
       {/* COMPACT CARD TOP BRANDING                                 */}
       {/* ========================================================= */}
