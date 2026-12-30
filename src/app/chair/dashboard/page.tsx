@@ -4,6 +4,8 @@ import { auth } from "@/lib/auth";
 import Link from "next/link";
 import { FileText, CheckCircle, Clock, Star, Activity, TrendingUp } from "lucide-react";
 import AutoRefresh from "@/components/AutoRefresh";
+import AuthorAbsentButton from "@/components/chair/AuthorAbsentButton";
+import { ACTIVE_CONFERENCE_ID } from "@/lib/conference";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -19,6 +21,11 @@ export default async function ChairDashboardPage() {
         include: {
           evaluations: {
             where: { chairId: userId }
+          },
+          authorAttendances: {
+            where: { conferenceId: ACTIVE_CONFERENCE_ID },
+            include: { markedBy: { select: { name: true } } },
+            orderBy: { markedAt: "desc" }
           }
         }
       }
@@ -135,7 +142,20 @@ export default async function ChairDashboardPage() {
                       </div>
                     </div>
                     
-                    <div className="flex items-center gap-4 shrink-0">
+                    <div className="flex flex-wrap items-center gap-3 shrink-0">
+                      <AuthorAbsentButton
+                        paperId={a.paper.id}
+                        paperDisplayId={a.paper.paperId}
+                        authorsField={a.paper.authors}
+                        attendances={a.paper.authorAttendances.map((att) => ({
+                          id: att.id,
+                          authorName: att.authorName,
+                          status: att.status,
+                          notes: att.notes,
+                          markedAt: att.markedAt.toISOString(),
+                          markedByName: att.markedBy.name,
+                        }))}
+                      />
                       {isEvaluated && (
                         <div className="hidden sm:block text-right">
                           <div className="text-[10px] text-slate-400 font-medium uppercase tracking-wider">Score</div>

@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/db";
-import { activePaperRelationWhere } from "@/lib/conference";
+import { ACTIVE_CONFERENCE_ID, activePaperRelationWhere } from "@/lib/conference";
+import AuthorAbsentButton from "@/components/chair/AuthorAbsentButton";
 import { auth } from "@/lib/auth";
 import Link from "next/link";
 import { FileText, CheckCircle2, CircleDashed, ChevronRight, TrendingUp } from "lucide-react";
@@ -17,6 +18,11 @@ export default async function ChairPapersPage() {
         include: {
           evaluations: {
             where: { chairId: userId }
+          },
+          authorAttendances: {
+            where: { conferenceId: ACTIVE_CONFERENCE_ID },
+            include: { markedBy: { select: { name: true } } },
+            orderBy: { markedAt: "desc" }
           }
         }
       }
@@ -104,7 +110,20 @@ export default async function ChairPapersPage() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-4 justify-between md:justify-end ml-0 sm:ml-12 md:ml-0 pt-2 md:pt-0 shrink-0">
+                    <div className="flex flex-wrap items-center gap-3 justify-between md:justify-end ml-0 sm:ml-12 md:ml-0 pt-2 md:pt-0 shrink-0">
+                      <AuthorAbsentButton
+                        paperId={a.paper.id}
+                        paperDisplayId={a.paper.paperId}
+                        authorsField={a.paper.authors}
+                        attendances={a.paper.authorAttendances.map((att) => ({
+                          id: att.id,
+                          authorName: att.authorName,
+                          status: att.status,
+                          notes: att.notes,
+                          markedAt: att.markedAt.toISOString(),
+                          markedByName: att.markedBy.name,
+                        }))}
+                      />
                       <div className="flex flex-col items-start md:items-end">
                         {isEvaluated ? (
                           <div className="flex flex-col items-end">

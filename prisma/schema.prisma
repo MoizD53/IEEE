@@ -25,6 +25,8 @@ model User {
   evaluations         Evaluation[]
   conferenceFeedbacks ConferenceFeedback[]
   auditLogs           AuditLog[]
+  absencesMarked      AuthorAttendance[]   @relation("AuthorAbsenceMarkedBy")
+  absencesCorrected   AuthorAttendance[]   @relation("AuthorAbsenceCorrectedBy")
 
   @@index([conferenceId])
 }
@@ -45,6 +47,7 @@ model Paper {
   updatedAt    DateTime          @updatedAt
   assignments  PaperAssignment[]
   evaluations  Evaluation[]
+  authorAttendances AuthorAttendance[]
 
   @@unique([conferenceId, paperId])
   @@index([conferenceId])
@@ -130,4 +133,28 @@ model AuditLog {
   metadata   String?
   createdAt  DateTime @default(now())
   user       User     @relation(fields: [userId], references: [id])
+}
+
+model AuthorAttendance {
+  id             String    @id @default(cuid())
+  conferenceId   String    @default("gscon-2027")
+  paperId        String
+  authorName     String
+  markedById     String
+  status         String    @default("ABSENT") // "ABSENT" or "CORRECTED"
+  notes          String?
+  markedAt       DateTime  @default(now())
+  correctedById  String?
+  correctedAt    DateTime?
+  correctionNote String?
+  paper          Paper     @relation(fields: [paperId], references: [id])
+  markedBy       User      @relation("AuthorAbsenceMarkedBy", fields: [markedById], references: [id])
+  correctedBy    User?     @relation("AuthorAbsenceCorrectedBy", fields: [correctedById], references: [id])
+
+  // Enforced in SQLite/Turso via partial unique index:
+  // CREATE UNIQUE INDEX "AuthorAttendance_active_absent_key"
+  //   ON "AuthorAttendance"("conferenceId", "paperId", "authorName") WHERE "status" = 'ABSENT';
+  @@index([conferenceId, paperId, authorName])
+  @@index([conferenceId])
+  @@index([paperId])
 }

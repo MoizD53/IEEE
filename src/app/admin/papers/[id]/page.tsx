@@ -1,8 +1,9 @@
 import { prisma } from "@/lib/db";
-import { activeChairWhere, activePaperWhere } from "@/lib/conference";
+import { ACTIVE_CONFERENCE_ID, activeChairWhere, activePaperWhere } from "@/lib/conference";
 import { notFound } from "next/navigation";
 import AssignChairForm from "@/components/admin/AssignChairForm";
 import AssignmentList from "@/components/admin/AssignmentList";
+import AuthorAbsenceList from "@/components/admin/AuthorAbsenceList";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
@@ -16,6 +17,14 @@ export default async function PaperDetailPage({ params }: { params: Promise<{ id
       },
       evaluations: {
         include: { chair: true }
+      },
+      authorAttendances: {
+        where: { conferenceId: ACTIVE_CONFERENCE_ID },
+        include: {
+          markedBy: { select: { name: true } },
+          correctedBy: { select: { name: true } },
+        },
+        orderBy: { markedAt: "desc" }
       }
     }
   });
@@ -98,6 +107,27 @@ export default async function PaperDetailPage({ params }: { params: Promise<{ id
                 ))}
               </div>
             )}
+          </div>
+
+          <div className="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200/90">
+            <h2 className="text-lg font-extrabold text-slate-900 mb-6 flex items-center gap-2">
+              <span className="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">🚫</span>
+              Author Absence Records
+            </h2>
+            <AuthorAbsenceList
+              paperDisplayId={paper.paperId}
+              records={paper.authorAttendances.map((att) => ({
+                id: att.id,
+                authorName: att.authorName,
+                status: att.status,
+                notes: att.notes,
+                markedAt: att.markedAt.toISOString(),
+                markedByName: att.markedBy.name,
+                correctedAt: att.correctedAt ? att.correctedAt.toISOString() : null,
+                correctedByName: att.correctedBy?.name || null,
+                correctionNote: att.correctionNote,
+              }))}
+            />
           </div>
         </div>
 
