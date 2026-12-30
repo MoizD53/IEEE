@@ -30,16 +30,11 @@ export default function LoginPage() {
       {/* Hidden on mobile, takes 58% width on large screens */}
       <div className="hidden md:block md:w-1/2 lg:w-[58%] relative overflow-hidden bg-slate-50">
         <div
-          className="absolute inset-0 bg-cover bg-right bg-no-repeat"
+          className="absolute inset-y-0 left-0 right-0 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: "url('/svnit-bg-right.jpg')" }}
         />
-        {/* Soft airy wash to match the slate-50 panel aesthetic */}
-        <div className="absolute inset-0 bg-white/15" />
-        <div className="absolute inset-0 bg-[#0F172A]/5 mix-blend-multiply" />
-
-        {/* Gradient blend on the left edge to seamlessly merge with the bg-slate-50 of the left panel */}
-        <div className="absolute inset-y-0 left-0 w-1/2 md:w-[40%] lg:w-[28%] bg-gradient-to-r from-slate-50 via-slate-50/75 to-transparent" />
-        <div className="absolute inset-y-0 left-0 w-12 md:w-20 bg-slate-50 [mask-image:linear-gradient(to_right,black,transparent)]" />
+        {/* Subtle edge-only feather so the entire SVNIT name stays fully visible and readable */}
+        <div className="absolute inset-y-0 left-0 w-10 md:w-16 bg-gradient-to-r from-slate-50 via-slate-50/60 to-transparent" />
       </div>
     </div>
   );
