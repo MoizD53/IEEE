@@ -61,7 +61,7 @@ export default function LoginForm() {
 
         {/* Primary Title */}
         <h2 className="text-2xl sm:text-[27px] font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight mt-2">
-          CICON Session Portal
+          GSCON 2027 Session Portal
         </h2>
 
         {/* Subtitle */}

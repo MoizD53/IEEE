@@ -13,9 +13,7 @@ export default async function ChairLayout({ children }: { children: React.ReactN
   }
 
   const rawName = session.user.name || "Session Chair";
-  const formattedName = rawName.toLowerCase().startsWith("dr.") || rawName.toLowerCase().startsWith("prof.") 
-    ? rawName 
-    : `Dr. ${rawName}`;
+  const formattedName = rawName.trim();
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col md:flex-row font-sans text-slate-900 selection:bg-blue-100 selection:text-blue-900">

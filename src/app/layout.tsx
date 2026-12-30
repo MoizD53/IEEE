@@ -5,7 +5,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "CICON Session Portal — IEEE Conference",
+  title: "GSCON 2027 Session Portal — IEEE Conference",
   description: "CICON Conference Session Chair Management Portal",
 };
 
